@@ -141,53 +141,49 @@
     var dotsContainer = document.getElementById('recognitionDots');
     if (!grid || !dotsContainer) return;
 
-    var cards = Array.prototype.slice.call(grid.querySelectorAll('.rec-card'));
+    var cards = grid.querySelectorAll('.rec-card');
+    var perView = 1;
     var scrollTimer = null;
 
-    function updateDots(index) {
-      var dots = dotsContainer.querySelectorAll('.recognition-dot');
-      Array.prototype.forEach.call(dots, function (dot, i) {
-        var active = i === index;
-        dot.classList.toggle('active', active);
-        dot.setAttribute('aria-selected', active ? 'true' : 'false');
-      });
+    function pageLeft(page) {
+      return cards[page * perView].offsetLeft - cards[0].offsetLeft;
     }
 
-    function scrollToCard(index) {
-      var card = cards[index];
-      if (!card) return;
-      grid.scrollTo({ left: card.offsetLeft, behavior: 'smooth' });
-      updateDots(index);
-    }
-
-    function getNearestIndex() {
-      var left = grid.scrollLeft;
+    function updateDots() {
+      var dots = dotsContainer.children;
       var nearest = 0;
-      var minDist = Infinity;
-      cards.forEach(function (card, i) {
-        var dist = Math.abs(card.offsetLeft - left);
-        if (dist < minDist) {
-          minDist = dist;
-          nearest = i;
-        }
+      for (var i = 1; i < dots.length; i++) {
+        if (Math.abs(pageLeft(i) - grid.scrollLeft) < Math.abs(pageLeft(nearest) - grid.scrollLeft)) nearest = i;
+      }
+      Array.prototype.forEach.call(dots, function (dot, i) {
+        dot.classList.toggle('active', i === nearest);
+        dot.setAttribute('aria-selected', i === nearest ? 'true' : 'false');
       });
-      return nearest;
     }
 
-    dotsContainer.innerHTML = '';
-    cards.forEach(function (_, i) {
-      var dot = document.createElement('button');
-      dot.type = 'button';
-      dot.className = 'recognition-dot' + (i === 0 ? ' active' : '');
-      dot.setAttribute('aria-label', 'Go to recognition ' + (i + 1));
-      dot.addEventListener('click', function () { scrollToCard(i); });
-      dotsContainer.appendChild(dot);
-    });
+    function buildDots() {
+      perView = parseInt(window.getComputedStyle(grid).getPropertyValue('--per-view'), 10) || 1;
+      dotsContainer.innerHTML = '';
+      for (var i = 0; i < Math.ceil(cards.length / perView); i++) {
+        var dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'recognition-dot';
+        dot.setAttribute('role', 'tab');
+        dot.setAttribute('aria-label', 'Go to recognition slide ' + (i + 1));
+        dot.addEventListener('click', (function (page) {
+          return function () { grid.scrollTo({ left: pageLeft(page), behavior: 'smooth' }); };
+        })(i));
+        dotsContainer.appendChild(dot);
+      }
+      updateDots();
+    }
 
     grid.addEventListener('scroll', function () {
       clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(function () { updateDots(getNearestIndex()); }, 60);
+      scrollTimer = setTimeout(updateDots, 60);
     }, { passive: true });
+    window.addEventListener('resize', buildDots);
+    buildDots();
   }
 
   function initTuitionTabs() {
@@ -204,7 +200,7 @@
         panel.classList.toggle('tuition-panel--eligibility', !isFees);
       }
       if (panelBg) {
-        panelBg.src = isFees ? 'assets/fees-bg.png' : 'assets/career-outcome-bg.png';
+        panelBg.src = isFees ? 'assets/fees-bg.png' : 'assets/section-2-bg.png';
       }
       Array.prototype.forEach.call(tabButtons, function (button) {
         var active = button.getAttribute('data-tab') === tabName;

@@ -7411,3 +7411,113 @@ body .mio_iframe_id iframe {
   min-height: 0 !important;
   max-height: none !important;
 }
+
+/* === Recognition slider: 5 / 3 / 1 equal cards per screen === */
+.recognition-section { min-height: 0 !important; padding-bottom: 32px !important; }
+.recognition-section .recognition-grid {
+  --per-view: 5;
+  --gap: 12px;
+  display: flex !important;
+  gap: var(--gap) !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scroll-snap-type: x mandatory !important;
+  scrollbar-width: none;
+  padding: 0 0 4px !important;
+}
+.recognition-section .recognition-grid::-webkit-scrollbar { display: none; }
+.recognition-section .recognition-grid .rec-card {
+  flex: 0 0 calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view)) !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1;
+  box-shadow: none !important;
+  scroll-snap-align: start;
+}
+.recognition-section .recognition-grid .rec-card img {
+  width: 100% !important;
+  height: 100% !important;
+}
+.recognition-section .recognition-grid .rec-card-art { padding: 0 !important; }
+.recognition-section .recognition-grid .rec-card-art img {
+  object-fit: cover !important;
+  mix-blend-mode: normal !important;
+}
+.recognition-section .recognition-dots { display: flex !important; }
+@media (max-width: 991px) {
+  .recognition-section .recognition-grid { --per-view: 3; }
+}
+@media (max-width: 575px) {
+  .recognition-section .recognition-grid { --per-view: 1; }
+}
+.recognition-section::before {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.9) 30%, rgba(255, 255, 255, 0.2) 65%, transparent 100%) !important;
+}
+.recognition-section .recognition-dots {
+  width: fit-content;
+  max-width: 100%;
+  margin: 16px auto 0;
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 999px;
+}
+
+/* === Recognition cards: hover highlight (no layout shift) === */
+.recognition-section .recognition-grid {
+  padding: 8px 6px 10px !important;
+  scroll-padding: 0 6px;
+}
+.recognition-section .recognition-grid .rec-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+@media (hover: hover) {
+  .recognition-section .recognition-grid .rec-card:hover {
+    transform: scale(1.03);
+    border-color: #ffd65a !important;
+    box-shadow: 0 4px 10px rgba(26, 35, 126, 0.4) !important;
+  }
+}
+
+/* === Need to know more: heading, image, text, button when stacked === */
+@media (max-width: 991px) {
+  .know-more-section .know-more-inner {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px !important;
+    text-align: center;
+  }
+  .know-more-section .know-more-content { display: contents; }
+  .know-more-section .know-more-title { order: 1; margin: 0; }
+  .know-more-section .know-more-media { order: 2; max-width: 560px; }
+  .know-more-section .know-more-lead { order: 3; margin: 0; max-width: 560px; }
+  .know-more-section .know-more-text { order: 4; margin: 0; max-width: 560px; }
+  .know-more-section .know-more-cta {
+    order: 5;
+    width: 100%;
+    max-width: 460px !important;
+    min-width: 0;
+    margin-top: 6px;
+  }
+}
+
+/* === Career Outcomes: heading on one centred line === */
+.career-pathways-inner--stacked .career-pathways-title {
+  max-width: 100% !important;
+  text-align: center !important;
+  white-space: nowrap;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  hyphens: manual;
+}
+@media (min-width: 992px) {
+  .programme-learn-more-btn { font-size: 1.3rem !important; }
+}
+
+/* === Mobile hero: enquiry card sits directly under the person === */
+@media (max-width: 991px) {
+  .hero-section .hero-main { row-gap: 0 !important; }
+  .hero-section .hero-main .hero-center { margin-top: 14px !important; margin-bottom: 0 !important; }
+  .hero-section .hero-main .hero-right { margin-top: 0 !important; }
+}
