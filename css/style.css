@@ -7521,3 +7521,18 @@ body .mio_iframe_id iframe {
   .hero-section .hero-main .hero-center { margin-top: 14px !important; margin-bottom: 0 !important; }
   .hero-section .hero-main .hero-right { margin-top: 0 !important; }
 }
+
+/* === Tuition & Financing: same order and items as the official page === */
+.tuition-section #tuitionTabFees .tuition-table-wrap { margin-top: 28px; }
+.tuition-section .tuition-table td[colspan] { text-align: center !important; }
+.jodo-facility { margin: 20px 0 0; text-align: center; }
+.jodo-facility a {
+  display: inline-block;
+  padding: 14px 28px;
+  background: #fff;
+  color: #2e1a8b;
+  font-weight: 700;
+  border-radius: 999px;
+}
+.jodo-facility a:hover { color: #7b1fa2; text-decoration: none; }
+.tuition-section .tuition-table td[colspan]::before { display: none !important; }
